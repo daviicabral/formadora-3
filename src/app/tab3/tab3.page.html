@@ -1,0 +1,58 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Todos Produtos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-button
+    expand="block"
+    color="success"
+    (click)="loadProducts()"
+  >
+    Mostrar Produtos
+  </ion-button>
+
+  @if(showProducts){
+
+  <ion-button
+    expand="block"
+    color="danger"
+    (click)="hideProducts()"
+  >
+    Esconder Produtos
+  </ion-button>
+
+  @for(product of products; track product.id){
+
+  <ion-card>
+
+    <ion-img
+      [src]="product.image"
+      style="height: 200px; object-fit: contain;"
+    ></ion-img>
+
+    <ion-card-header>
+
+      <ion-card-title>
+        {{ product.title }}
+      </ion-card-title>
+
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <p>{{ product.description }}</p>
+
+      <h2>R$ {{ product.price }}</h2>
+
+    </ion-card-content>
+
+  </ion-card>
+
+  }
+
+  }
+
+</ion-content>

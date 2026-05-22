@@ -1,0 +1,58 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Produto</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  @if(products.length > 0){
+
+  <ion-card>
+
+    <ion-img
+      [src]="products[currentIndex].image"
+      style="height: 250px; object-fit: contain;"
+    ></ion-img>
+
+    <ion-card-header>
+      <ion-card-title>
+        {{ products[currentIndex].title }}
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <p>
+        {{ products[currentIndex].description }}
+      </p>
+
+      <h2>
+        R$ {{ products[currentIndex].price }}
+      </h2>
+
+    </ion-card-content>
+
+  </ion-card>
+
+  <ion-button
+    expand="block"
+    color="danger"
+    (click)="previousProduct()"
+    [disabled]="currentIndex === 0"
+  >
+    Produto anterior
+  </ion-button>
+
+  <ion-button
+    expand="block"
+    color="success"
+    (click)="nextProduct()"
+    [disabled]="currentIndex === products.length - 1"
+  >
+    Próximo produto
+  </ion-button>
+
+  }
+
+</ion-content>
